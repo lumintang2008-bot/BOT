@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nokos Murah — Snack Enak, Harga Bersahabat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FDF6EC;
+      --brown: #3B2107;
+      --orange: #E8620A;
+      --orange-light: #FF8C3B;
+      --yellow: #F5C842;
+      --text: #2A1A05;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(253,246,236,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid rgba(59,33,7,0.08);
+    }
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem; font-weight: 900;
+      color: var(--orange);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--brown); }
+    .wa-btn-nav {
+      background: var(--orange);
+      color: #fff;
+      border: none; border-radius: 999px;
+      padding: 0.5rem 1.25rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: background .2s, transform .15s;
+      display: inline-block;
+    }
+    .wa-btn-nav:hover { background: var(--brown); transform: scale(1.04); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+      position: relative;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(232,98,10,0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 20%, rgba(245,200,66,0.18) 0%, transparent 60%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--brown);
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+      animation: fadeUp .5s ease both;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.6rem, 8vw, 5.2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--brown);
+      max-width: 700px;
+      animation: fadeUp .6s .1s ease both;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--orange);
+      position: relative;
+    }
+    h1 em::after {
+      content: '';
+      position: absolute; left: 0; bottom: -4px;
+      width: 100%; height: 4px;
+      background: var(--yellow);
+      border-radius: 2px;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem; font-weight: 400;
+      color: #6B4226;
+      max-width: 480px;
+      margin: 1.25rem auto 2rem;
+      line-height: 1.6;
+      animation: fadeUp .6s .2s ease both;
+    }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp .6s .3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      border: 2.5px solid var(--orange);
+      border-radius: 999px;
+      padding: 0.85rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      transition: all .2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { background: var(--brown); border-color: var(--brown); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--brown);
+      border: 2.5px solid var(--brown);
+      border-radius: 999px;
+      padding: 0.85rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: all .2s;
+    }
+    .btn-secondary:hover { background: var(--brown); color: #fff; transform: translateY(-2px); }
+
+    /* ── FLOATING EMOJIS ── */
+    .floats {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .floats span {
+      position: absolute;
+      font-size: 2rem;
+      animation: float linear infinite;
+      opacity: 0.18;
+    }
+    .floats span:nth-child(1) { left: 8%; top: 20%; animation-duration: 7s; animation-delay: 0s; }
+    .floats span:nth-child(2) { left: 85%; top: 30%; animation-duration: 9s; animation-delay: 1s; }
+    .floats span:nth-child(3) { left: 15%; top: 70%; animation-duration: 8s; animation-delay: 2s; }
+    .floats span:nth-child(4) { left: 75%; top: 65%; animation-duration: 6s; animation-delay: 0.5s; }
+    .floats span:nth-child(5) { left: 50%; top: 10%; animation-duration: 10s; animation-delay: 3s; }
+
+    /* ── WHY US ── */
+    .section { padding: 5rem 1.5rem; }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 900; color: var(--brown);
+      text-align: center; margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      text-align: center; color: #7A5232;
+      font-size: 1rem; margin-bottom: 3rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      border: 2px solid rgba(59,33,7,0.08);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(232,98,10,0.12); }
+    .card .icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--brown); margin-bottom: 0.4rem;
+    }
+    .card p { font-size: 0.9rem; color: #7A5232; line-height: 1.5; }
+
+    /* ── PRODUCTS ── */
+    .products-section { background: var(--brown); padding: 5rem 1.5rem; }
+    .products-section .section-title { color: var(--cream); }
+    .products-section .section-sub { color: rgba(253,246,236,0.6); }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      transition: background .2s, transform .2s;
+    }
+    .product-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+    .product-card .emoji { font-size: 3rem; margin-bottom: 0.75rem; }
+    .product-card h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 700; color: var(--cream); margin-bottom: 0.3rem; }
+    .product-card .price { color: var(--yellow); font-weight: 700; font-size: 1rem; }
+
+    /* ── ORDER ── */
+    .order-section {
+      padding: 5rem 1.5rem;
+      text-align: center;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(232,98,10,0.08) 0%, transparent 70%);
+    }
+    .order-section .section-title { margin-bottom: 0.75rem; }
+    .order-section p { color: #7A5232; max-width: 440px; margin: 0 auto 2rem; line-height: 1.6; }
+
+    .wa-big {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: #25D366;
+      color: #fff;
+      border-radius: 999px;
+      padding: 1rem 2.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+    }
+    .wa-big:hover { background: #1aad54; transform: translateY(-3px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown);
+      color: rgba(253,246,236,0.55);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--orange-light); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%   { transform: translateY(0px) rotate(0deg); }
+      50%  { transform: translateY(-20px) rotate(8deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">noko<span>s</span></div>
+  <a class="wa-btn-nav" href="https://wa.me/6281234567890?text=Halo+Nokos,+saya+mau+order!" target="_blank">Order via WA</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="floats">
+    <span>🍟</span><span>🧂</span><span>🍿</span><span>🌶️</span><span>✨</span>
+  </div>
+  <div class="badge">🔥 Snack Enak Harga Murah</div>
+  <h1>Camilan <em>Favoritmu</em><br>Ada di Sini!</h1>
+  <p class="hero-sub">Pilihan snack lengkap, harga bersahabat, dikirim langsung ke tanganmu. Gak perlu jauh-jauh!</p>
+  <div class="hero-cta">
+    <a class="btn-primary" href="https://wa.me/6281234567890?text=Halo+Nokos,+saya+mau+order!" target="_blank">
+      🛒 Order Sekarang
+    </a>
+    <a class="btn-secondary" href="#produk">Lihat Produk</a>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section">
+  <p class="section-title">Kenapa Pilih Nokos?</p>
+  <p class="section-sub">Kami jaga kualitas dari snack sampai ke tanganmu 💛</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">💰</div>
+      <h3>Harga Murah</h3>
+      <p>Harga terjangkau tanpa mengorbankan kualitas snack yang kamu dapat.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h3>Pengiriman Cepat</h3>
+      <p>Order hari ini, dikirim hari ini. Cepat dan aman sampai tujuan.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌶️</div>
+      <h3>Pilihan Lengkap</h3>
+      <p>Dari yang pedas sampai manis, semua ada. Sesuaikan sama selera kamu!</p>
+    </div>
+    <div class="card">
+      <div class="icon">💬</div>
+      <h3>CS Ramah</h3>
+      <p>Ada pertanyaan? Langsung chat kami di WhatsApp, respon cepat!</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section class="products-section" id="produk">
+  <p class="section-title">Produk Unggulan</p>
+  <p class="section-sub">Snack paling laris minggu ini 🔥</p>
+  <div class="products">
+    <div class="product-card">
+      <div class="emoji">🍟</div>
+      <h3>Keripik Pedas</h3>
+      <div class="price">Mulai 5rb</div>
+    </div>
+    <div class="product-card">
+      <div class="emoji">🍿</div>
+      <h3>Popcorn Karamel</h3>
+      <div class="price">Mulai 8rb</div>
+    </div>
+    <div class="product-card">
+      <div class="emoji">🧁</div>
+      <h3>Snack Manis</h3>
+      <div class="price">Mulai 6rb</div>
+    </div>
+    <div class="product-card">
+      <div class="emoji">🥜</div>
+      <h3>Kacang Mix</h3>
+      <div class="price">Mulai 7rb</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order-section">
+  <p class="section-title">Mau Order? Gampang!</p>
+  <p>Tinggal klik tombol di bawah dan chat kami langsung via WhatsApp. Kami siap bantu pilih snack terbaik buat kamu! 🎉</p>
+  <a class="wa-big" href="https://wa.me/6281234567890?text=Halo+Nokos,+saya+mau+order+snack!" target="_blank">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Chat di WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 <strong>Nokos Murah</strong> · nokosmurah.my.id · Dibuat dengan ❤️
+</footer>
+
+</body>
+</html>
