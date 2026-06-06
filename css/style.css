@@ -1,0 +1,726 @@
+/* ============================================================
+   GalangBersama — Global Stylesheet
+   Murni CSS External (tanpa framework Bootstrap/Tailwind)
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. CUSTOM PROPERTIES (Design Token)
+   ------------------------------------------------------------ */
+:root {
+    /* Palet Warna Utama */
+    --color-primary:        #e05c2a;   /* oranye hangat — aksi utama  */
+    --color-primary-dark:   #c04820;   /* hover/active state           */
+    --color-primary-light:  #fdf0ea;   /* latar lembut aksen primer    */
+
+    --color-secondary:      #2a7ae0;   /* biru — tautan & info         */
+    --color-secondary-dark: #1a5fb0;
+
+    --color-success:        #27ae60;   /* verified / sukses            */
+    --color-warning:        #f39c12;   /* pending                      */
+    --color-danger:         #e74c3c;   /* ditolak / error              */
+    --color-info:           #2980b9;
+
+    /* Warna Netral */
+    --color-white:          #ffffff;
+    --color-bg:             #f5f6fa;   /* latar halaman                */
+    --color-surface:        #ffffff;   /* latar card / form            */
+    --color-border:         #dde1ea;
+    --color-text:           #1a1d23;   /* teks utama                   */
+    --color-text-muted:     #6b7280;   /* teks sekunder                */
+    --color-text-light:     #9ca3af;
+
+    /* Footer */
+    --color-footer-bg:      #1a1d23;
+    --color-footer-text:    #9ca3af;
+    --color-footer-heading: #f5f6fa;
+    --color-footer-link:    #cbd5e1;
+    --color-footer-bottom:  #111316;
+
+    /* Tipografi */
+    --font-sans:   'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono:   'Consolas', 'Menlo', monospace;
+
+    --text-xs:   0.75rem;    /*  12px */
+    --text-sm:   0.875rem;   /*  14px */
+    --text-base: 1rem;       /*  16px */
+    --text-lg:   1.125rem;   /*  18px */
+    --text-xl:   1.25rem;    /*  20px */
+    --text-2xl:  1.5rem;     /*  24px */
+    --text-3xl:  1.875rem;   /*  30px */
+
+    --weight-normal:   400;
+    --weight-medium:   500;
+    --weight-semibold: 600;
+    --weight-bold:     700;
+
+    --leading-tight:  1.3;
+    --leading-normal: 1.6;
+    --leading-loose:  1.8;
+
+    /* Spasi */
+    --space-1:  0.25rem;   /*  4px */
+    --space-2:  0.5rem;    /*  8px */
+    --space-3:  0.75rem;   /* 12px */
+    --space-4:  1rem;      /* 16px */
+    --space-5:  1.25rem;   /* 20px */
+    --space-6:  1.5rem;    /* 24px */
+    --space-8:  2rem;      /* 32px */
+    --space-10: 2.5rem;    /* 40px */
+    --space-12: 3rem;      /* 48px */
+    --space-16: 4rem;      /* 64px */
+
+    /* Border & Radius */
+    --radius-sm:   4px;
+    --radius-md:   8px;
+    --radius-lg:   12px;
+    --radius-xl:   16px;
+    --radius-full: 9999px;
+
+    /* Bayangan */
+    --shadow-sm:  0 1px 3px rgba(0,0,0,.08);
+    --shadow-md:  0 4px 12px rgba(0,0,0,.10);
+    --shadow-lg:  0 8px 24px rgba(0,0,0,.12);
+    --shadow-xl:  0 16px 40px rgba(0,0,0,.14);
+
+    /* Transisi */
+    --transition-fast:   0.15s ease;
+    --transition-normal: 0.25s ease;
+    --transition-slow:   0.4s ease;
+
+    /* Layout */
+    --container-max: 1200px;
+    --container-pad: var(--space-6);
+    --header-height: 68px;
+}
+
+/* ------------------------------------------------------------
+   2. RESET & BASE
+   ------------------------------------------------------------ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family:    var(--font-sans);
+    font-size:      var(--text-base);
+    line-height:    var(--leading-normal);
+    color:          var(--color-text);
+    background:     var(--color-bg);
+    min-height:     100vh;
+    display:        flex;
+    flex-direction: column;
+}
+
+img, svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color:           var(--color-secondary);
+    text-decoration: none;
+    transition:      color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-secondary-dark);
+}
+
+ul, ol {
+    list-style: none;
+}
+
+address {
+    font-style: normal;
+}
+
+input, select, textarea, button {
+    font-family: inherit;
+    font-size:   inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    line-height:  var(--leading-tight);
+    font-weight:  var(--weight-bold);
+    color:        var(--color-text);
+}
+
+/* ------------------------------------------------------------
+   3. UTILITAS LAYOUT
+   ------------------------------------------------------------ */
+.container {
+    width:     100%;
+    max-width: var(--container-max);
+    margin:    0 auto;
+    padding:   0 var(--container-pad);
+}
+
+.site-main {
+    flex: 1;                     /* dorong footer ke bawah */
+    padding-top:    var(--space-8);
+    padding-bottom: var(--space-12);
+}
+
+/* ------------------------------------------------------------
+   4. KOMPONEN TOMBOL (btn)
+   ------------------------------------------------------------ */
+.btn {
+    display:         inline-flex;
+    align-items:     center;
+    justify-content: center;
+    gap:             var(--space-2);
+    padding:         var(--space-3) var(--space-6);
+    border:          2px solid transparent;
+    border-radius:   var(--radius-md);
+    font-weight:     var(--weight-semibold);
+    font-size:       var(--text-base);
+    cursor:          pointer;
+    text-decoration: none;
+    transition:      background var(--transition-fast),
+                     color      var(--transition-fast),
+                     border     var(--transition-fast),
+                     box-shadow var(--transition-fast);
+    white-space:     nowrap;
+    line-height:     1;
+}
+
+.btn:focus-visible {
+    outline:        2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Varian: Primer */
+.btn--primary {
+    background: var(--color-primary);
+    color:      var(--color-white);
+    border-color: var(--color-primary);
+}
+
+.btn--primary:hover {
+    background:   var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    color:        var(--color-white);
+    box-shadow:   var(--shadow-md);
+}
+
+/* Varian: Outline */
+.btn--outline {
+    background:   transparent;
+    color:        var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn--outline:hover {
+    background: var(--color-primary);
+    color:      var(--color-white);
+}
+
+/* Varian: Sekunder */
+.btn--secondary {
+    background:   var(--color-secondary);
+    color:        var(--color-white);
+    border-color: var(--color-secondary);
+}
+
+.btn--secondary:hover {
+    background:   var(--color-secondary-dark);
+    border-color: var(--color-secondary-dark);
+    color:        var(--color-white);
+}
+
+/* Varian: Danger */
+.btn--danger {
+    background:   var(--color-danger);
+    color:        var(--color-white);
+    border-color: var(--color-danger);
+}
+
+.btn--danger:hover {
+    background:   #c0392b;
+    border-color: #c0392b;
+    color:        var(--color-white);
+}
+
+/* Varian: Success */
+.btn--success {
+    background:   var(--color-success);
+    color:        var(--color-white);
+    border-color: var(--color-success);
+}
+
+.btn--success:hover {
+    background:   #1e8449;
+    border-color: #1e8449;
+    color:        var(--color-white);
+}
+
+/* Ukuran */
+.btn--sm {
+    padding:   var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+}
+
+.btn--lg {
+    padding:   var(--space-4) var(--space-8);
+    font-size: var(--text-lg);
+}
+
+.btn--block {
+    display: flex;
+    width:   100%;
+}
+
+.btn--active {
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.15);
+}
+
+/* ------------------------------------------------------------
+   5. FLASH MESSAGE / NOTIFIKASI
+   ------------------------------------------------------------ */
+.flash {
+    display:       flex;
+    align-items:   center;
+    gap:           var(--space-3);
+    padding:       var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    border-left:   4px solid transparent;
+    font-weight:   var(--weight-medium);
+    font-size:     var(--text-sm);
+    margin:        var(--space-4) 0;
+    animation:     flashSlideIn 0.3s ease;
+}
+
+@keyframes flashSlideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.flash__icon {
+    font-size:   1.2rem;
+    flex-shrink: 0;
+}
+
+.flash--sukses {
+    background:   #eafaf1;
+    color:        #1e8449;
+    border-color: var(--color-success);
+}
+
+.flash--error {
+    background:   #fdedec;
+    color:        #c0392b;
+    border-color: var(--color-danger);
+}
+
+.flash--warning {
+    background:   #fef9e7;
+    color:        #b7770d;
+    border-color: var(--color-warning);
+}
+
+.flash--info {
+    background:   #eaf3fb;
+    color:        #1a5276;
+    border-color: var(--color-info);
+}
+
+/* ------------------------------------------------------------
+   6. SITE HEADER
+   ------------------------------------------------------------ */
+.site-header {
+    position:   sticky;
+    top:        0;
+    z-index:    1000;
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid var(--color-border);
+    height:     var(--header-height);
+}
+
+.header__inner {
+    display:     flex;
+    align-items: center;
+    height:      100%;
+    gap:         var(--space-8);
+}
+
+/* Logo */
+.header__logo {
+    display:     flex;
+    align-items: center;
+    gap:         var(--space-2);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.header__logo .logo__icon {
+    font-size:  1.6rem;
+    color:      var(--color-primary);
+    line-height: 1;
+}
+
+.header__logo .logo__text {
+    font-size:   var(--text-xl);
+    font-weight: var(--weight-bold);
+    color:       var(--color-text);
+    letter-spacing: -0.02em;
+}
+
+.header__logo:hover .logo__text {
+    color: var(--color-primary);
+}
+
+/* Navigasi */
+.header__nav {
+    margin-left: auto;             /* dorong nav ke kanan */
+}
+
+.nav__list {
+    display:     flex;
+    align-items: center;
+    gap:         var(--space-2);
+}
+
+.nav__link {
+    display:      inline-flex;
+    align-items:  center;
+    padding:      var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    font-size:    var(--text-sm);
+    font-weight:  var(--weight-medium);
+    color:        var(--color-text-muted);
+    transition:   background var(--transition-fast),
+                  color      var(--transition-fast);
+    text-decoration: none;
+}
+
+.nav__link:hover {
+    background: var(--color-bg);
+    color:      var(--color-text);
+}
+
+.nav__link--active {
+    background: var(--color-primary-light);
+    color:      var(--color-primary);
+    font-weight: var(--weight-semibold);
+}
+
+/* Info User di Header */
+.nav__item--user {
+    margin-left: var(--space-4);
+}
+
+.user-menu {
+    display:     flex;
+    align-items: center;
+    gap:         var(--space-2);
+    padding:     var(--space-2) var(--space-3);
+    background:  var(--color-bg);
+    border:      1px solid var(--color-border);
+    border-radius: var(--radius-full);
+}
+
+.user-menu__avatar {
+    font-size: 1.1rem;
+    color:     var(--color-text-muted);
+}
+
+.user-menu__nama {
+    font-size:   var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color:       var(--color-text);
+    max-width:   160px;
+    overflow:    hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.user-menu__badge {
+    font-size:     var(--text-xs);
+    font-weight:   var(--weight-semibold);
+    padding:       2px 8px;
+    border-radius: var(--radius-full);
+    text-transform: capitalize;
+}
+
+.user-menu__badge--pengelola {
+    background: #eaf3fb;
+    color:      var(--color-secondary-dark);
+}
+
+.user-menu__badge--donatur {
+    background: var(--color-primary-light);
+    color:      var(--color-primary-dark);
+}
+
+/* ------------------------------------------------------------
+   7. SITE FOOTER
+   ------------------------------------------------------------ */
+.site-footer {
+    background: var(--color-footer-bg);
+    color:      var(--color-footer-text);
+    margin-top: auto;
+}
+
+.footer__inner {
+    display:               grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap:                   var(--space-10);
+    padding-top:           var(--space-12);
+    padding-bottom:        var(--space-10);
+}
+
+/* Kolom Brand */
+.footer__col--brand .footer__logo {
+    display:     flex;
+    align-items: center;
+    gap:         var(--space-2);
+    color:       var(--color-footer-heading);
+    font-weight: var(--weight-bold);
+    font-size:   var(--text-lg);
+    margin-bottom: var(--space-4);
+    text-decoration: none;
+}
+
+.footer__col--brand .logo__icon {
+    color: var(--color-primary);
+}
+
+.footer__tagline {
+    font-size:   var(--text-sm);
+    line-height: var(--leading-loose);
+    color:       var(--color-footer-text);
+    max-width:   280px;
+}
+
+/* Heading Kolom */
+.footer__heading {
+    font-size:     var(--text-sm);
+    font-weight:   var(--weight-semibold);
+    color:         var(--color-footer-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Nav di footer */
+.footer__nav {
+    display:        flex;
+    flex-direction: column;
+    gap:            var(--space-3);
+}
+
+.footer__link {
+    font-size:  var(--text-sm);
+    color:      var(--color-footer-link);
+    transition: color var(--transition-fast),
+                padding-left var(--transition-fast);
+}
+
+.footer__link:hover {
+    color:        var(--color-primary);
+    padding-left: var(--space-2);
+}
+
+/* Alamat / Kontak */
+.footer__address p {
+    font-size:    var(--text-sm);
+    margin-bottom: var(--space-2);
+    color:        var(--color-footer-link);
+    line-height:  var(--leading-normal);
+}
+
+/* Footer Bottom Bar */
+.footer__bottom {
+    background:  var(--color-footer-bottom);
+    padding:     var(--space-4) 0;
+    border-top:  1px solid rgba(255,255,255,0.06);
+}
+
+.footer__bottom p {
+    text-align: center;
+    font-size:  var(--text-sm);
+    color:      var(--color-footer-text);
+}
+
+.footer__bottom strong {
+    color: var(--color-primary);
+}
+
+/* ------------------------------------------------------------
+   8. BADGE STATUS DONASI (dipakai di beberapa halaman)
+   ------------------------------------------------------------ */
+.badge {
+    display:       inline-flex;
+    align-items:   center;
+    gap:           4px;
+    padding:       3px 10px;
+    border-radius: var(--radius-full);
+    font-size:     var(--text-xs);
+    font-weight:   var(--weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.badge--verified  { background: #eafaf1; color: var(--color-success); }
+.badge--pending   { background: #fef9e7; color: #b7770d;              }
+.badge--rejected  { background: #fdedec; color: var(--color-danger);  }
+.badge--aktif     { background: #eaf3fb; color: var(--color-secondary-dark); }
+.badge--selesai   { background: #f0f0f0; color: var(--color-text-muted); }
+
+/* ------------------------------------------------------------
+   9. PROGRESS BAR
+   ------------------------------------------------------------ */
+.progress {
+    background:    var(--color-border);
+    border-radius: var(--radius-full);
+    height:        10px;
+    overflow:      hidden;
+    width:         100%;
+}
+
+.progress__bar {
+    height:        100%;
+    border-radius: var(--radius-full);
+    background:    linear-gradient(90deg, var(--color-primary) 0%, #f5873a 100%);
+    transition:    width var(--transition-slow);
+    min-width:     4px;             /* selalu terlihat walau 0% */
+}
+
+.progress__bar--full {
+    background: linear-gradient(90deg, var(--color-success) 0%, #2ecc71 100%);
+}
+
+/* ------------------------------------------------------------
+   10. CARD KAMPANYE (preview — detail ada di cards.css nanti)
+   ------------------------------------------------------------ */
+.card-grid {
+    display:               grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap:                   var(--space-6);
+}
+
+/* ------------------------------------------------------------
+   11. FORM ELEMENTS (global)
+   ------------------------------------------------------------ */
+.form-group {
+    display:        flex;
+    flex-direction: column;
+    gap:            var(--space-2);
+    margin-bottom:  var(--space-5);
+}
+
+.form-label {
+    font-size:   var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color:       var(--color-text);
+}
+
+.form-label .required {
+    color: var(--color-danger);
+    margin-left: 2px;
+}
+
+.form-control {
+    padding:       var(--space-3) var(--space-4);
+    border:        1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size:     var(--text-base);
+    color:         var(--color-text);
+    background:    var(--color-white);
+    transition:    border-color var(--transition-fast),
+                   box-shadow   var(--transition-fast);
+    width:         100%;
+}
+
+.form-control:focus {
+    outline:      none;
+    border-color: var(--color-primary);
+    box-shadow:   0 0 0 3px rgba(224,92,42,0.15);
+}
+
+.form-control::placeholder {
+    color: var(--color-text-light);
+}
+
+.form-control--error {
+    border-color: var(--color-danger);
+}
+
+.form-error {
+    font-size: var(--text-xs);
+    color:     var(--color-danger);
+    margin-top: var(--space-1);
+}
+
+.form-hint {
+    font-size: var(--text-xs);
+    color:     var(--color-text-muted);
+    margin-top: var(--space-1);
+}
+
+/* ------------------------------------------------------------
+   12. RESPONSIVE — Header & Footer
+   ------------------------------------------------------------ */
+@media (max-width: 900px) {
+    .footer__inner {
+        grid-template-columns: 1fr 1fr;
+        gap:                   var(--space-8);
+    }
+
+    .footer__col--brand {
+        grid-column: 1 / -1;    /* brand melebar full di mobile  */
+    }
+
+    .footer__tagline {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --container-pad: var(--space-4);
+    }
+
+    .site-header {
+        height: auto;
+        padding: var(--space-3) 0;
+    }
+
+    .header__inner {
+        flex-direction: column;
+        align-items:    flex-start;
+        gap:            var(--space-3);
+    }
+
+    .header__nav {
+        margin-left: 0;
+        width:       100%;
+    }
+
+    .nav__list {
+        flex-wrap: wrap;
+        gap:       var(--space-1);
+    }
+
+    .user-menu__nama {
+        max-width: 100px;
+    }
+
+    .footer__inner {
+        grid-template-columns: 1fr;
+        gap:                   var(--space-6);
+        padding-top:           var(--space-8);
+        padding-bottom:        var(--space-8);
+    }
+}
